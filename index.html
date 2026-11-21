@@ -3,9 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="weather-Container">
+        <h1>Weather App</h1>
+        <p>Welcome to the Weather App!</p>
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button id ="searchButton">Search</button>
+
+        <div id="weatherResult">
+           <h2>Weather Information</h2>
+           <p id="temperature">Temperature: </p>
+           <p id="condition">Condition: </p>
+           <p id="humidity">Humidity: </p>
+           <p id="windSpeed">Wind Speed: </p>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
