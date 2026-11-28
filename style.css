@@ -283,3 +283,24 @@ body{
     padding: 20px;
     line-height: 2;
 }
+body {
+    transition: background 0.6s ease;
+}
+body.sunny-theme {
+    background: linear-gradient(135deg, #fff1c1,#ffe0a3, #fff8e7);
+}
+body.rainy-theme {
+    background :  linear-gradient(135deg, #c9dff5, #9bbbdc, #e5eff8);
+}
+body.cloudy-theme {
+    background: linear-gradient(135deg, #dce4ec, #c2d0dc, #edf2f7);
+}
+body.thunderstorm-theme {
+    background: linear-gradient(135deg, #26364d, #455a78, #788ca7);
+}
+body.snow-theme {
+    background: linear-gradient(135deg, #e8f5ff, #cce7f8, #ffffff);
+}
+body.night-theme {
+    background: linear-gradient(135deg, #10172a, #252b52, #45416d);
+}

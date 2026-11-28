@@ -75,6 +75,8 @@ function displayWeather(date){
 
     sunrise.textContent = formatTime(data.sys.sunrise, timezone);
     sunset.textContent = formatTime(data.sys.sunset, timezone);
+
+    changeWeatherTheme(data);
 }
 
 function formatTime(timestamp, timezone) {
@@ -143,4 +145,36 @@ locationBtn.addEventListener("click", function() {
     getCurrentLocation();
 });
 
+function changeWeatherTheme(data){
+    const weather = data.weather[0].main;
+    const icon = data.weather[0].icon;
+
+    const body = document.body;
+
+     body.classList.remove(
+        "default-theme",
+        "sunny-theme",
+        "rainy-theme",
+        "cloudy-theme",
+        "thunderstorm-theme",
+        "snow-theme",
+        "night-theme"
+    );
+
+    if(icon.endsWith("n")){
+        body.classList.add("night-theme");
+    }else if (weather === "Clear"){
+        body.classList.add("sunny-theme");
+    }else if (weather === "Rain" || weather === "Drizzle"){
+        body.classList.add("rainy-theme");
+    }else if (weather === "Clouds" || weather === "Mist" || weather === "Fog" || weather === "Haze"){
+        body.classList.add("cloudy-theme");
+    }else if (weather === "Thunderstorm"){
+        body.classList.add("thunderstorm-theme");
+    }else if (weather === "Snow"){
+        body.classList.add("snow-theme");
+    }else {
+        body.classList.add("default-theme");
+    }
+}
 
