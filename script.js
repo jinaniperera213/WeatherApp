@@ -77,6 +77,34 @@ function displayWeather(date){
     sunset.textContent = formatTime(data.sys.sunset, timezone);
 }
 
+function formatTime(timestamp, timezone) {
+
+    const date = new Date((timestamp + timezone) * 1000);
+
+    return date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "UTC"
+    });
+}
+
+searchBtn.addEventListener("click", function() {
+    const city = cityInput.value.trim();
+
+    if (city === "") {
+        alert("Please enter a city name!");
+        return;
+    }
+
+    getWeather(city);
+});
+
+cityInput.addEventListener("keydown",function(event) {
+     if (event.key === "Enter"){
+        searchBtn.click();
+    }
+});
+
 
 
 
