@@ -105,6 +105,42 @@ cityInput.addEventListener("keydown",function(event) {
     }
 });
 
+function getCurrentLocation(){
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
 
+                getWeatherByLocation(latitude,longitude);
+            };
+            function(error) {
+                alert("Unable to get your loction. Please allow loction access.");
+            }
+        );
+    }else {
+        alert("Gelocation is not supported by your browser.")
+    }
+}
+
+async function getWeatherByLoction(latitude,longitude) {
+    try {
+       const response = await fetch(
+            `${API_URL}?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric`
+        );
+        if (!response.ok) {
+            throw new Error("Unable to get weather data!");
+        }
+
+        const data = await response.json();
+        displayWeather(data);     
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+locationBtn.addEventListener("click", function() {
+    getCurrentLocation();
+});
 
 
