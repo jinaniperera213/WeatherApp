@@ -40,6 +40,42 @@ function displayDate() {
 }
 displayDate();
 
+const API_URL = "https://api.openweathermap.org/data/2.5/weather";
+
+async function getWeather(city) {
+    try {
+        const respone = await fetch (`${API_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`);
+
+        if(!respone.ok) {
+            throw new Error("City not found!");
+        }
+        const data = await respone.json();
+        displayWeather(date);
+    }catch (error){
+        alert(error.message);
+    }   
+}
+
+function displayWeather(date){
+    cityName.textContent = data.name;
+    countryName.textContent = data.sys.country;
+
+    temperature.textContent = Math.round(data.main.temp) +  "°C";
+
+    weatherIcon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@4x.png`;
+
+    feelsLike.textContent = Math.round(data.main.feels_like) + "°C";
+    feelsLikeDetail.textContent = Math.round(data.main.feels_like) + "°C";
+
+    humidity.textContent = data.main.humidity + "%";
+
+    pressure.textContent = data.main.pressure + " hPa";
+    
+    const timezone = data.timezone;
+
+    sunrise.textContent = formatTime(data.sys.sunrise, timezone);
+    sunset.textContent = formatTime(data.sys.sunset, timezone);
+}
 
 
 
