@@ -1,4 +1,4 @@
-const API_KEY = '4623bb356cff2b0e6d52ce3b3f7c0318';
+const API_KEY = '902b753e890e2c6c440fa4d0a055aec5';
 
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -35,8 +35,7 @@ function displayDate() {
         month: "long",
         day : "numeric"
     };
-
-    currentDate.textContent = today.toDateString("en-US",options);
+    currentDate.textContent = today.toLocaleDateString("en-US", options);
 }
 displayDate();
 
@@ -50,7 +49,7 @@ async function getWeather(city) {
             throw new Error("City not found!");
         }
         const data = await respone.json();
-        displayWeather(date);
+        displayWeather(data);
     }catch (error){
         alert(error.message);
     }   
@@ -115,7 +114,7 @@ function getCurrentLocation(){
                 const longitude = position.coords.longitude;
 
                 getWeatherByLocation(latitude,longitude);
-            };
+            },
             function(error) {
                 alert("Unable to get your loction. Please allow loction access.");
             }
@@ -125,7 +124,7 @@ function getCurrentLocation(){
     }
 }
 
-async function getWeatherByLoction(latitude,longitude) {
+ async function getWeatherByLoction(latitude,longitude){
     try {
        const response = await fetch(
             `${API_URL}?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric`
