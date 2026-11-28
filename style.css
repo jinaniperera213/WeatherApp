@@ -1,6 +1,6 @@
 body{
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    background: linear-gradient(135deg, #131314, #1d1f2b);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -8,7 +8,7 @@ body{
     margin: 0;
 }
 .weather-container {
-    background-color: white;
+    background-color: rgb(52, 69, 177);
     padding: 30px;
     border-radius: 20px;
     text-align: center;
@@ -19,18 +19,18 @@ body{
 .search-container {
     display: flex;
     gap: 10px;
-}
+} 
 
 input{
     padding: 12px;
     width: 65%;
-    border: 1px solid #ccc;
+    border: 1px solid #283087;
     border-radius: 8px;
     
 }
 button{
     padding: 12px;
-    background-color: #3498db;
+    background-color: #3f6076;
     color: white;
     border: none;
     border-radius: 8px;
