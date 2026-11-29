@@ -4,7 +4,7 @@ const FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast";
 
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
-const loctionBtn = document.getElementById("loctionBtn");
+const locationBtn = document.getElementById("locationBtn");
 
 const cityName = document.getElementById("cityName");
 const countryName = document.getElementById("countryName");
@@ -71,8 +71,8 @@ function displayWeather(data){
     feelsLikeDetail.textContent = Math.round(data.main.feels_like) + "°C";
 
     humidity.textContent = data.main.humidity + "%";
-
     pressure.textContent = data.main.pressure + " hPa";
+    windSpeed.textContent = data.wind.speed + " m/s";
     
     const timezone = data.timezone;
 
@@ -146,7 +146,7 @@ function getCurrentLocation(){
         alert(error.message);
     }
 }
-loctionBtn.addEventListener("click", function() {
+locationBtn.addEventListener("click", function() {
     getCurrentLocation();
 });
 
@@ -185,20 +185,17 @@ function changeWeatherTheme(data){
 async function getForecast(city) {
     try {
         const response = await fetch(
-            `${FORECAST_URL}? q==${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`);
-
-            if(!response.ok){
-                throw new Error ("Unable to get forecast data!");
-            }
-            const data = await response.json();
-            displayHourlyForecast(data);
-
-        
-    }catch (error){
+            `${FORECAST_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+        );
+        if (!response.ok) {
+            throw new Error("Unable to get forecast data!");
+        }
+        const data = await response.json();
+        displayHourlyForecast(data);
+        displayDailyForecast(data);
+    } catch (error) {
         console.error(error.message);
     }
-    displayHourlyForecast(data);
-    displayDailyForecast(data);
 }
 
 function  displayHourlyForecast(data){
