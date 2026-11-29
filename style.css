@@ -61,7 +61,7 @@ body{
     font: size 14px;
     padding:10px;
     font-family:inherit;
-    min-width 0;
+    min-width: 0;
 }
 .search-box button {
     border:none;
@@ -307,4 +307,15 @@ body.night-theme {
 .hourly-emoji {
     font-size: 32px;
     margin: 10px 0;
+}
+.daily-emoji {
+    font-size: 28px;
+    min-width: 45px;
+    text-align: center;
+}
+.daily-card h3 {
+    color:  #344767;
+    font-size: 17px;
+    min-width: 65px;
+    text-align: right;
 }

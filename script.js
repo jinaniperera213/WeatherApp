@@ -28,6 +28,8 @@ const currentDate = document.getElementById("currentDate");
 const hourlyForecast = document.getElementById("hourlyForecast");
 const dailyForecast = document.getElementById("dailyForecast");
 
+const weatherEmoji = document.getElementById("weatherEmoji");
+
 function displayDate() {
     const today = new Date();
 
@@ -195,6 +197,8 @@ async function getForecast(city) {
     }catch (error){
         console.error(error.message);
     }
+    displayHourlyForecast(data);
+    displayDailyForecast(data);
 }
 
 function  displayHourlyForecast(data){
@@ -240,5 +244,72 @@ function  displayHourlyForecast(data){
 
         hourlyForecast.appendChild(card);
 
+    });
+}
+
+// Display 5 Days Forecast
+
+function displayDailyForecast(data) {
+
+    dailyForecast.innerHTML = "";
+
+    const dailyData = {};
+
+    data.list.forEach(item => {
+        const date = new Date(item.dt * 1000);
+        const day = date.toLocaleDateString("en-US", {
+            weekday: "long"
+        });
+
+        if (!dailyData[day]) {
+            dailyData[day] = [];
+        }
+
+        dailyData[day].push(item);
+
+    });
+
+    const days = Object.values(dailyData).slice(0, 5);
+    days.forEach(dayData => {
+        const item = dayData[Math.floor(dayData.length / 2)];
+        const date = new Date(item.dt * 1000);
+        const day = date.toLocaleDateString("en-US", {
+            weekday: "long"
+        });
+
+        const temp = Math.round(item.main.temp);
+        const condition = item.weather[0].main;
+        const icon = item.weather[0].icon;
+        let emoji = "🌤️";
+
+        if (icon.endsWith("n")) {
+            emoji = "🌙";
+        } else if (condition === "Clear") {
+            emoji = "☀️";
+        }else if (condition === "Clouds") {
+            emoji = "☁️";
+        }else if (condition === "Rain") {
+            emoji = "🌧️";
+        }else if (condition === "Drizzle") {
+            emoji = "🌦️";
+        }else if (condition === "Thunderstorm") {
+            emoji = "⛈️";
+        }else if (condition === "Snow") {
+            emoji = "❄️";
+        }else if (["Mist", "Fog", "Haze"].includes(condition)) {
+            emoji = "🌫️";
+        }
+
+        const card = document.createElement("div");
+        card.classList.add("daily-card");
+
+        card.innerHTML = `
+            <p>${day}</p>
+            <span class="daily-emoji">${emoji}</span>
+            <p>${condition}</p>
+            <h3>${temp}°C</h3>
+        `;
+
+        dailyForecast.appendChild(card);
     });
 }
