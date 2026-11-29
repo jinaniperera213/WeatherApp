@@ -304,3 +304,7 @@ body.snow-theme {
 body.night-theme {
     background: linear-gradient(135deg, #10172a, #252b52, #45416d);
 }
+.hourly-emoji {
+    font-size: 32px;
+    margin: 10px 0;
+}

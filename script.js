@@ -1,5 +1,7 @@
 const API_KEY = '902b753e890e2c6c440fa4d0a055aec5';
 
+const FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast";
+
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const loctionBtn = document.getElementById("loctionBtn");
@@ -24,7 +26,7 @@ const sunset = document.getElementById("sunset");
 const currentDate = document.getElementById("currentDate");
 
 const hourlyForecast = document.getElementById("hourlyForecast");
-const dailyForecast = document.getElementById("dailyForescast");
+const dailyForecast = document.getElementById("dailyForecast");
 
 function displayDate() {
     const today = new Date();
@@ -55,7 +57,7 @@ async function getWeather(city) {
     }   
 }
 
-function displayWeather(date){
+function displayWeather(data){
     cityName.textContent = data.name;
     countryName.textContent = data.sys.country;
 
@@ -76,6 +78,8 @@ function displayWeather(date){
     sunset.textContent = formatTime(data.sys.sunset, timezone);
 
     changeWeatherTheme(data);
+    changeWeatherEmoji(data);
+    getForecast(data.name);
 }
 
 function formatTime(timestamp, timezone) {
@@ -124,7 +128,7 @@ function getCurrentLocation(){
     }
 }
 
- async function getWeatherByLoction(latitude,longitude){
+ async function getWeatherByLocation(latitude,longitude){
     try {
        const response = await fetch(
             `${API_URL}?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric`
@@ -140,7 +144,7 @@ function getCurrentLocation(){
         alert(error.message);
     }
 }
-locationBtn.addEventListener("click", function() {
+loctionBtn.addEventListener("click", function() {
     getCurrentLocation();
 });
 
@@ -176,4 +180,65 @@ function changeWeatherTheme(data){
         body.classList.add("default-theme");
     }
 }
+async function getForecast(city) {
+    try {
+        const response = await fetch(
+            `${FORECAST_URL}? q==${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`);
 
+            if(!response.ok){
+                throw new Error ("Unable to get forecast data!");
+            }
+            const data = await response.json();
+            displayHourlyForecast(data);
+
+        
+    }catch (error){
+        console.error(error.message);
+    }
+}
+
+function  displayHourlyForecast(data){
+    hourlyForecast.innerHTML = "";
+    const hourlyData = data.list.slice(0,8);
+
+    hourlyData.forEach(item => {
+        const time = new Date(item.dt * 1000);
+        const hour = time.toLocaleDateString("en-US",{
+            hour:"numeric",
+            hour12: true
+        });
+
+        const temp = Math.round(item.main.temp);
+        const icon = item.weather[0].icon;
+        const condition = item.weather[0].main;
+
+        let emoji = "🌤️";
+
+        if(icon.endsWith("n")){
+            emoji = "🌙";
+        }else if (condition === "Clear"){
+            emoji = "☀️";
+        }else if (condition === "Clouds"){
+            emoji = "☁️";
+        }else if (condition === "Drizzle"){
+            emoji = "🌦️"
+        }else if (condition === "Thunderstorm"){
+            emoji ="⛈️";
+        } else if (condition === "Snow") {
+            emoji = "❄️";
+        }else if (["Mist", "Fog", "Haze"].includes(condition)) {
+            emoji = "🌫️";
+        }
+        const card = document.createElement("div");
+
+        card.classList.add("hourly-card");
+        card.innerHTML = `
+            <p>${hour}</p>
+            <div class="hourly-emoji">${emoji}</div>
+            <h3>${temp}°C</h3>
+        `;
+
+        hourlyForecast.appendChild(card);
+
+    });
+}
